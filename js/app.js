@@ -45,3 +45,37 @@ async function sendMessage(text) {
     setBusy(false);
     input.focus();
 }
+
+// Call the Gemini API
+async function askGemini() {
+    const response = await fetch(API_BASE_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": GEMINI_API_KEY
+        },
+        body: JSON.stringify({
+            systemInstruction: {
+                parts: [{ text: "You are NefTalk, a friendly and helpful chatbot. Keep answers clear and fairly short." }]
+            },
+            contents: history
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error ? data.error.message : "Request failed (" + response.status + ")");
+    }
+
+    // The answer lives here in the JSON
+    const parts = data.candidates && data.candidates[0] && data.candidates[0].content
+        ? data.candidates[0].content.parts
+        : null;
+
+    if (!parts) {
+        throw new Error("The model sent no answer. Try rephrasing.");
+    }
+
+    return parts.map(function (part) { return part.text || ""; }).join("");
+}
