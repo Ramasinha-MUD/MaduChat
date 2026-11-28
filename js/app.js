@@ -79,3 +79,43 @@ async function askGemini() {
 
     return parts.map(function (part) { return part.text || ""; }).join("");
 }
+
+// Helpers that build the bubbles
+function addMessage(who, text) {
+    const row = document.createElement("div");
+    row.className = "row " + who;
+
+    const label = document.createElement("span");
+    label.className = "label";
+    label.textContent = who === "user" ? "You" : "NefTalk";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;            // textContent is safe: it can't run injected HTML
+
+    row.appendChild(label);
+    row.appendChild(bubble);
+    messages.appendChild(row);
+    scrollToBottom();
+}
+
+function showTyping() {
+    const row = document.createElement("div");
+    row.className = "row bot";
+    row.innerHTML = `
+        <span class="label">NefTalk</span>
+        <div class="typing" aria-label="NefTalk is typing"><span></span><span></span><span></span></div>
+    `;
+    messages.appendChild(row);
+    scrollToBottom();
+    return row;
+}
+
+function setBusy(isBusy) {
+    input.disabled = isBusy;
+    sendBtn.disabled = isBusy;
+}
+
+function scrollToBottom() {
+    messages.scrollTop = messages.scrollHeight;
+}
