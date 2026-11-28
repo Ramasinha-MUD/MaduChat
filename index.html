@@ -8,7 +8,30 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <main class="chat">
+        <header class="chat-header">
+            <div class="logo">M</div>
+            <div>
+                <h1>MaduChat</h1>
+                <p>Ask me anything</p>
+            </div>
+            <span class="status" title="Online"></span>
+        </header>
+
+        <section class="messages" id="messages" aria-label="Conversation" aria-live="polite">
+            <div class="row bot">
+                <span class="label">MaduChat</span>
+                <div class="bubble">Hello! 👋 I'm MaduChat. How can I help you?</div>
+            </div>
+        </section>
+
+        <form class="input-bar" id="chat-form">
+            <input type="text" id="message-input" placeholder="Type Your Message......" aria-label="Message" autocomplete="off">
+            <button type="submit" id="send-btn" aria-label="Send">➤</button>
+        </form>
+    </main>
+
     <script src="js/app.js"></script>
+
 </body>
 </html>
