@@ -10,3 +10,38 @@ const messages = document.getElementById("messages");
 
 // The conversation so far, so the bot remembers earlier messages
 const history = [];
+
+// Send when the form is submitted (send button OR Enter key)
+form.addEventListener("submit", function (event) {
+    event.preventDefault();               // stop the page from reloading
+    const text = input.value.trim();
+    if (text === "") return;              // ignore empty messages
+
+    sendMessage(text);
+});
+
+async function sendMessage(text) {
+    addMessage("user", text);
+    input.value = "";
+    setBusy(true);
+
+    const typing = showTyping();
+
+    // remember what the user said
+    history.push({ role: "user", parts: [{ text: text }] });
+
+    try {
+        const reply = await askGemini();
+        history.push({ role: "model", parts: [{ text: reply }] });
+        typing.remove();
+        addMessage("bot", reply);
+    } catch (error) {
+        console.error(error);
+        history.pop();                    // forget the failed message
+        typing.remove();
+        addMessage("bot", "Sorry, something went wrong: " + error.message);
+    }
+
+    setBusy(false);
+    input.focus();
+}
