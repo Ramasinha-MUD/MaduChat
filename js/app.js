@@ -56,7 +56,7 @@ async function askGemini() {
         },
         body: JSON.stringify({
             systemInstruction: {
-                parts: [{ text: "You are NefTalk, a friendly and helpful chatbot. Keep answers clear and fairly short." }]
+                parts: [{ text: "You are MaduChat, a friendly and helpful chatbot. Keep answers clear and fairly short." }]
             },
             contents: history
         })
@@ -87,7 +87,7 @@ function addMessage(who, text) {
 
     const label = document.createElement("span");
     label.className = "label";
-    label.textContent = who === "user" ? "You" : "NefTalk";
+    label.textContent = who === "user" ? "You" : "MaduChat";
 
     const bubble = document.createElement("div");
     bubble.className = "bubble";
@@ -103,8 +103,8 @@ function showTyping() {
     const row = document.createElement("div");
     row.className = "row bot";
     row.innerHTML = `
-        <span class="label">NefTalk</span>
-        <div class="typing" aria-label="NefTalk is typing"><span></span><span></span><span></span></div>
+        <span class="label">MaduChat</span>
+        <div class="typing" aria-label="MaduChat is typing"><span></span><span></span><span></span></div>
     `;
     messages.appendChild(row);
     scrollToBottom();
