@@ -7,3 +7,6 @@ const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
 const sendBtn = document.getElementById("send-btn");
 const messages = document.getElementById("messages");
+
+// The conversation so far, so the bot remembers earlier messages
+const history = [];
